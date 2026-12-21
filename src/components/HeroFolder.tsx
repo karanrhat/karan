@@ -5,20 +5,18 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { FOLDER_FAN_SLOTS, PORTFOLIO_DATA, ProjectItem } from '../data/portfolio';
 
 interface HeroFolderProps {
   projects: ProjectItem[];
   onSelectProject: (project: ProjectItem) => void;
-  onAddProject: () => void;
   onExploreWork: () => void;
 }
 
 export function HeroFolder({
   projects,
   onSelectProject,
-  onAddProject,
   onExploreWork,
 }: HeroFolderProps) {
   const folderWrapRef = useRef<HTMLDivElement>(null);
@@ -195,33 +193,23 @@ export function HeroFolder({
             style={{ transform: 'translateZ(6px)' }}
           >
             {folderProjects.length === 0 ? (
-              <motion.button
-                type="button"
-                data-cursor="pointer"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onAddProject();
-                }}
+              <motion.div
                 initial={false}
                 animate={{
-                  y: isOpen ? (isMobile ? -68 : -106) : 18,
+                  y: isOpen ? (isMobile ? -64 : -96) : 18,
                   scale: isOpen ? 1 : 0.88,
                   opacity: isOpen ? 1 : 0.72,
                 }}
-                whileHover={isOpen ? { y: isMobile ? -80 : -122, scale: 1.04 } : undefined}
                 transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                className="pointer-events-auto flex h-[145px] w-[195px] flex-col items-center justify-center gap-2 rounded-[18px] border border-dashed border-white/25 bg-[#121212] p-4 text-center shadow-[0_24px_48px_rgba(0,0,0,0.85)] sm:h-[195px] sm:w-[240px]"
+                className="flex h-[140px] w-[200px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-white/18 bg-[#121212] p-5 text-center shadow-[0_24px_48px_rgba(0,0,0,0.85)] sm:h-[185px] sm:w-[250px]"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white">
-                  <Plus className="h-5 w-5" />
+                <span className="font-display text-[14px] font-semibold text-white">
+                  Projects
                 </span>
-                <span className="font-display text-[13px] font-semibold text-white">
-                  Add Project
+                <span className="font-mono text-[9px] tracking-[0.16em] text-[#8A8A8A]">
+                  COMING SOON
                 </span>
-                <span className="font-mono text-[9px] tracking-[0.12em] text-[#8A8A8A]">
-                  NO PROJECTS YET
-                </span>
-              </motion.button>
+              </motion.div>
             ) : (
               folderProjects.map((project, idx) => {
               const { rotate, xOffset, yLift, zIndex } =
@@ -347,7 +335,7 @@ export function HeroFolder({
                 {isOpen
                   ? folderProjects.length > 0
                     ? 'SELECT A PROJECT ↑'
-                    : 'ADD A PROJECT ↑'
+                    : 'COMING SOON'
                   : 'HOVER TO OPEN'}
               </span>
             </div>

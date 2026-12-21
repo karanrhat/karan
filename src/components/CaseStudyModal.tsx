@@ -5,8 +5,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Github,
-  Pencil,
-  Trash2,
   X,
 } from 'lucide-react';
 import { ProjectItem } from '../data/portfolio';
@@ -16,8 +14,6 @@ interface CaseStudyModalProps {
   onClose: () => void;
   onNext: () => void;
   onPrev: () => void;
-  onEdit: (project: ProjectItem) => void;
-  onDelete: (projectId: string) => void;
 }
 
 export function CaseStudyModal({
@@ -25,8 +21,6 @@ export function CaseStudyModal({
   onClose,
   onNext,
   onPrev,
-  onEdit,
-  onDelete,
 }: CaseStudyModalProps) {
   useEffect(() => {
     if (!project) return;
@@ -77,25 +71,6 @@ export function CaseStudyModal({
               </div>
 
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onEdit(project)}
-                  data-cursor="pointer"
-                  aria-label="Edit project"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/14 bg-white/[0.04] px-3 font-mono text-[10px] tracking-[0.1em] text-white/85 transition-colors hover:border-white/40 hover:text-white"
-                >
-                  <Pencil className="h-3 w-3" />
-                  <span className="hidden sm:inline">EDIT</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onDelete(project.id)}
-                  data-cursor="pointer"
-                  aria-label="Delete project"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/14 bg-white/[0.04] text-white/75 transition-colors hover:border-red-400/50 hover:bg-red-500/15 hover:text-red-300"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
                 <button
                   type="button"
                   onClick={onPrev}

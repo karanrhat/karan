@@ -1,20 +1,16 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Pencil, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ProjectItem } from '../data/portfolio';
 
 interface ProjectsEditorialProps {
   projects: ProjectItem[];
   onSelectProject: (project: ProjectItem) => void;
-  onAddProject: () => void;
-  onEditProject: (project: ProjectItem) => void;
 }
 
 export function ProjectsEditorial({
   projects,
   onSelectProject,
-  onAddProject,
-  onEditProject,
 }: ProjectsEditorialProps) {
   const showcaseRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -43,71 +39,48 @@ export function ProjectsEditorial({
       ref={showcaseRef}
       className="relative w-full overflow-hidden py-24 sm:py-36"
     >
-      {/* Top header + simple "+ Add Project" button */}
+      {/* Top section header */}
       <div className="mx-auto mb-10 flex max-w-[1440px] flex-wrap items-end justify-between gap-4 px-5 sm:mb-16 sm:px-10">
         <div>
           <p className="mb-2 font-mono text-[10px] tracking-[0.22em] text-[#8A8A8A]">
             [ 01 / PROJECTS ]
           </p>
           <p className="max-w-md text-[14px] leading-relaxed text-[#8A8A8A]">
-            Websites and full-stack apps. Add your own live links anytime.
+            Websites and full-stack applications built by Karan Bansal.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="hidden font-mono text-[10px] tracking-[0.18em] text-[#8A8A8A] sm:inline">
-            {String(projects.length).padStart(2, '0')} ITEMS
-          </span>
-          <button
-            type="button"
-            onClick={onAddProject}
-            data-cursor="pointer"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all duration-200 hover:bg-black hover:text-white hover:ring-1 hover:ring-white/45"
-          >
-            <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
-            Add Project
-          </button>
-        </div>
+        <span className="font-mono text-[10px] tracking-[0.18em] text-[#8A8A8A]">
+          {String(projects.length).padStart(2, '0')} ITEMS
+        </span>
       </div>
 
-      {/* Empty state if user deletes every project */}
+      {/* Clean read-only empty state when no projects are listed yet */}
       {projects.length === 0 && (
         <div className="mx-auto max-w-[720px] px-5 py-20 text-center">
           <div className="rounded-[26px] border border-white/14 bg-[#101010]/85 p-12 backdrop-blur-md">
             <p className="font-mono text-[10px] tracking-[0.2em] text-[#8A8A8A]">
-              NO PROJECTS YET
+              [ SELECTED WORK ]
             </p>
             <h3 className="mt-3 font-display text-2xl font-semibold text-white">
-              Add your first website or app
+              Projects coming soon.
             </h3>
             <p className="mx-auto mt-2 max-w-sm text-[13.5px] text-[#8A8A8A]">
-              Include a title, live website URL, tech stack, and short summary.
+              New websites and full-stack builds will be showcased here.
             </p>
-            <button
-              type="button"
-              onClick={onAddProject}
-              data-cursor="pointer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[12px] font-semibold text-black transition-all hover:bg-black hover:text-white hover:ring-1 hover:ring-white/45"
-            >
-              <Plus className="h-4 w-4" />
-              Add Project
-            </button>
           </div>
         </div>
       )}
 
-      {/* ================================
-          BAND 1 — "SELECTED" Editorial Collage
-         ================================ */}
+      {/* BAND 1 — "SELECTED" Editorial Collage */}
       {(first || second) && (
         <div className="relative mx-auto min-h-[680px] max-w-[1520px] px-5 sm:min-h-[820px] sm:px-10">
-          {/* Massive edge-to-edge background geometric typography */}
           <motion.div
             aria-hidden="true"
             style={{ x: wordXLeft }}
             className="pointer-events-none absolute inset-x-0 top-[20%] z-0 flex select-none items-center justify-center overflow-hidden sm:top-[24%]"
           >
-            <span className="whitespace-nowrap font-syne text-[clamp(4.8rem,19vw,18rem)] font-extrabold leading-[0.82] tracking-[-0.055em] text-white">
+            <span className="whitespace-nowrap font-display text-[clamp(4.8rem,19vw,18rem)] font-bold leading-[0.85] tracking-[-0.055em] text-white">
               SELECTED
             </span>
           </motion.div>
@@ -142,25 +115,15 @@ export function ProjectsEditorial({
                         </span>
                       ))}
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 pt-3">
+                    <div className="pt-3">
                       <button
                         type="button"
                         onClick={() => onSelectProject(first)}
                         data-cursor="pointer"
                         className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-black transition-all duration-200 hover:bg-black hover:text-white hover:ring-1 hover:ring-white/40"
                       >
-                        OPEN
+                        VIEW PROJECT
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onEditProject(first)}
-                        data-cursor="pointer"
-                        aria-label={`Edit ${first.title}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-[#0e0e0e]/85 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.1em] text-white/80 transition-colors hover:border-white/50 hover:text-white"
-                      >
-                        <Pencil className="h-3 w-3" />
-                        EDIT
                       </button>
                     </div>
                   </motion.div>
@@ -195,15 +158,6 @@ export function ProjectsEditorial({
                     <span className="font-mono text-[10px] tracking-[0.18em] text-white/85">
                       {second.index} / {second.title.toUpperCase()}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => onEditProject(second)}
-                      data-cursor="pointer"
-                      className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[0.12em] text-[#8A8A8A] transition-colors hover:text-white"
-                    >
-                      <Pencil className="h-3 w-3" />
-                      EDIT
-                    </button>
                   </div>
                   <p className="text-[13px] leading-relaxed text-[#8A8A8A]">
                     {second.summary}
@@ -235,9 +189,7 @@ export function ProjectsEditorial({
         </div>
       )}
 
-      {/* ================================
-          BAND 2 — "WORK" Asymmetric Showcase
-         ================================ */}
+      {/* BAND 2 — "WORK" Asymmetric Showcase */}
       {(third || fourth) && (
         <div className="relative mx-auto mt-20 min-h-[680px] max-w-[1520px] px-5 sm:mt-28 sm:min-h-[820px] sm:px-10">
           <motion.div
@@ -245,7 +197,7 @@ export function ProjectsEditorial({
             style={{ x: wordXRight }}
             className="pointer-events-none absolute inset-x-0 top-[26%] z-0 flex select-none items-center justify-center overflow-hidden sm:top-[22%]"
           >
-            <span className="whitespace-nowrap font-syne text-[clamp(6rem,26vw,24rem)] font-extrabold leading-[0.8] tracking-[-0.06em] text-white">
+            <span className="whitespace-nowrap font-display text-[clamp(6rem,26vw,24rem)] font-bold leading-[0.82] tracking-[-0.06em] text-white">
               WORK
             </span>
           </motion.div>
@@ -273,26 +225,15 @@ export function ProjectsEditorial({
                       {third.summary}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onEditProject(third)}
-                      data-cursor="pointer"
-                      aria-label={`Edit ${third.title}`}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/16 bg-[#111] text-white/80 transition-colors hover:border-white/50 hover:text-white"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(third)}
-                      data-cursor="pointer"
-                      className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-black transition-all duration-200 hover:bg-black hover:text-white hover:ring-1 hover:ring-white/40"
-                    >
-                      OPEN
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(third)}
+                    data-cursor="pointer"
+                    className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-black transition-all duration-200 hover:bg-black hover:text-white hover:ring-1 hover:ring-white/40"
+                  >
+                    VIEW
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </button>
                 </div>
               </motion.div>
             )}
@@ -331,26 +272,15 @@ export function ProjectsEditorial({
                       {fourth.title}
                     </h3>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onEditProject(fourth)}
-                      data-cursor="pointer"
-                      aria-label={`Edit ${fourth.title}`}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/16 bg-[#111] text-white/80 transition-colors hover:border-white/50 hover:text-white"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(fourth)}
-                      data-cursor="pointer"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-transform hover:scale-105"
-                      aria-label={`Open ${fourth.title}`}
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(fourth)}
+                    data-cursor="pointer"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-transform hover:scale-105"
+                    aria-label={`Open ${fourth.title}`}
+                  >
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
                 </div>
               </motion.div>
             )}
@@ -358,29 +288,16 @@ export function ProjectsEditorial({
         </div>
       )}
 
-      {/* ================================
-          BAND 3 — Extra Projects Added by User
-         ================================ */}
+      {/* BAND 3 — Additional Projects */}
       {remaining.length > 0 && (
         <div className="mx-auto mt-20 max-w-[1440px] px-5 sm:mt-28 sm:px-10">
-          <div className="mb-8 flex items-end justify-between border-b border-white/10 pb-5">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#8A8A8A]">
-                [ MORE PROJECTS ]
-              </p>
-              <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
-                Added websites & builds
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={onAddProject}
-              data-cursor="pointer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/18 px-4 py-2 font-mono text-[10px] tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-black"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              ADD MORE
-            </button>
+          <div className="mb-8 border-b border-white/10 pb-5">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-[#8A8A8A]">
+              [ MORE PROJECTS ]
+            </p>
+            <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
+              Websites & builds
+            </h3>
           </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -415,26 +332,15 @@ export function ProjectsEditorial({
                     </p>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onEditProject(project)}
-                      data-cursor="pointer"
-                      aria-label={`Edit ${project.title}`}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/16 bg-[#121212] text-white/80 transition-colors hover:border-white/50 hover:text-white"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(project)}
-                      data-cursor="pointer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-[#121212] px-4 py-2 font-mono text-[10px] tracking-[0.14em] text-white transition-all hover:border-white hover:bg-white hover:text-black"
-                    >
-                      OPEN
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    data-cursor="pointer"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/18 bg-[#121212] px-4 py-2 font-mono text-[10px] tracking-[0.14em] text-white transition-all hover:border-white hover:bg-white hover:text-black"
+                  >
+                    VIEW
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </motion.article>
             ))}
